@@ -11,11 +11,8 @@
  */
 public class Solution {
     public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
-
-
         ListNode tempa = headA;
         ListNode tempb = headB;
-        int la = 1, lb = 1;
 
         while (tempa != tempb) {
             if (tempa == null)
