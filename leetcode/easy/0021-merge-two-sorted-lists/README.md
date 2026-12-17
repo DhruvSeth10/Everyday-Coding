@@ -6,9 +6,9 @@
 
 You are given the heads of two sorted linked lists `list1` and `list2`.
 
-Merge the two lists into one  **sorted**  list. The list should be made by splicing together the nodes of the first two lists.
+Merge the two lists into one **sorted** list. The merged list must contain all the original nodes, with their links rearranged so that the values are in non-decreasing order.
 
-Return  *the head of the merged linked list*.
+Return *the head of the merged linked list*.
 
  
 
@@ -40,16 +40,16 @@ Output: [0]
 
  **Constraints:** 
 
-- The number of nodes in both lists is in the range [0, 50].
-- -100 <= Node.val <= 100
-- Both list1 and list2 are sorted in non-decreasing order.
+- The number of nodes in both lists is in the range `[0, 50]`.
+- `-100 <= Node.val <= 100`
+- Both `list1` and `list2` are sorted in **non-decreasing** order.
 
 ## Solution
 
 **Language:** Java  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 43.6 MB (beats 94.33%)  
-**Submitted:** 2026-11-13T05:10:26.323Z  
+**Memory:** 43.9 MB (beats 33.84%)  
+**Submitted:** 2026-12-17T13:25:00.046Z  
 
 ```java
 /**
@@ -63,37 +63,25 @@ Output: [0]
  * }
  */
 class Solution {
-    public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
-        if (list1 == null) return list2;
-        if (list2 == null) return list1;
-        
-        ListNode head1 = list1;
-        ListNode head2 = list2;
+    public ListNode mergeTwoLists(ListNode l1, ListNode l2) {
+        ListNode temp = new ListNode(0);
+        ListNode curr = temp;
 
-        if (head1.val > head2.val) {
-            ListNode temp = head1;
-            head1 = head2;
-            head2 = temp;
-        }
-
-        ListNode resultHead = head1;
-
-        while (head1 != null && head2 != null) {
-
-            while (head1.next != null && head1.next.val <= head2.val)
-                head1 = head1.next;
-
-            if (head1.next == null) {
-                head1.next = head2;
-                break;
+        while (l1 != null && l2 != null) {
+            if (l1.val <= l2.val) {
+                curr.next = l1;
+                l1 = l1.next;
             }
-            ListNode temp = head1.next;
-            head1.next = head2;
-            head2 = temp;
-            
-            head1 = head1.next;
+            else {
+                curr.next = l2;
+                l2 = l2.next;
+            }
+            curr = curr.next;
         }
-        return resultHead;
+
+        curr.next = (l1 != null) ? l1 : l2;
+
+        return temp.next;
     }
 }
 ```
