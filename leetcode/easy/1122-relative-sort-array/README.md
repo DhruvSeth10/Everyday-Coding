@@ -40,24 +40,33 @@ Output: [22,28,8,6,17,44]
 ## Solution
 
 **Language:** Java  
-**Runtime:** 1 ms (beats 55.25%)  
-**Memory:** 43.2 MB (beats 53.70%)  
-**Submitted:** 2026-12-18T00:06:58.399Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 43.2 MB (beats 67.32%)  
+**Submitted:** 2026-12-18T01:35:41.422Z  
 
 ```java
 class Solution {
     public int[] relativeSortArray(int[] arr1, int[] arr2) {
-        int[] cnt = new int[1001];
-        for(int n : arr1) cnt[n]++;
-        int i = 0;
-        for(int n : arr2) {
-            while(cnt[n]-- > 0) {
-                arr1[i++] = n;
+        int[] freq = new int[1001];
+
+        for (int num : arr1)
+            freq[num]++;
+
+        int index = 0;
+
+        for (int num : arr2) {
+            while (freq[num] > 0) {
+                arr1[index] = num;
+                index++;
+                freq[num]--;
             }
         }
-        for(int n = 0; n < cnt.length; n++) {
-            while(cnt[n]-- > 0) {
-                arr1[i++] = n;
+
+        for (int i=0; i<freq.length; i++) {
+            while (freq[i] > 0) {
+                arr1[index] = i;
+                index++;
+                freq[i]--;
             }
         }
         return arr1;
